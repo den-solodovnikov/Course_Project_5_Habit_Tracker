@@ -8,7 +8,7 @@
 Установка:
 Установите на свой компьютер GitHub.
 Клонируйте репозиторий с GitHub с помощью веб-URL.
- git clone git@github.com:den-solodovnikov/HomeWork_22.git
+ git clone git@github.com:den-solodovnikov/Course_Project_5_Habit_Tracker.git
 Использование:
 В данный момент проекет в стадии разработки
 
