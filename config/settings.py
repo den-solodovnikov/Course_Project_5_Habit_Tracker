@@ -15,8 +15,17 @@ DEBUG = True if os.getenv("DEBUG") == "True" else False
 ALLOWED_HOSTS = ["*"]
 
 CSRF_TRUSTED_ORIGINS = [
-    os.getenv("CSRF_TRUSTED_ORIGINS_1"),
-    os.getenv("CSRF_TRUSTED_ORIGINS_2"),
+    origin for origin in [
+        os.getenv("CSRF_TRUSTED_ORIGINS_1"),
+        os.getenv("CSRF_TRUSTED_ORIGINS_2"),
+    ] if origin
+]
+
+CORS_ALLOWED_ORIGINS = [
+    origin for origin in [
+        os.getenv("CORS_ALLOWED_ORIGINS1"),
+        os.getenv("CORS_ALLOWED_ORIGINS2"),
+    ] if origin
 ]
 
 INSTALLED_APPS = [
@@ -96,11 +105,11 @@ SIMPLE_JWT = {
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.getenv("NAME"),
-        "USER": os.getenv("USER"),
-        "HOST": os.getenv("HOST"),
-        "PORT": os.getenv("PORT"),
-        "PASSWORD": os.getenv("PASSWORD"),
+        "NAME": os.getenv("POSTGRES_DB"),
+        "USER": os.getenv("POSTGRES_USER"),
+        "PASSWORD": os.getenv("POSTGRES_PASSWORD"),
+        "HOST": os.getenv("POSTGRES_HOST", "db"),
+        "PORT": os.getenv("POSTGRES_PORT", "5432"),
     }
 }
 
@@ -128,6 +137,7 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
@@ -165,15 +175,10 @@ CELERY_WORKER_POOL = "solo"
 
 CELERY_BEAT_SCHEDULE = {
     "send-habit-reminders": {
-        "task": "habit.tasks.send_habit_reminders",
+        "task": "habits.tasks.send_habit_reminders",
         "schedule": timedelta(minutes=1),
     },
 }
-
-CORS_ALLOWED_ORIGINS = [
-    os.getenv("CORS_ALLOWED_ORIGINS1"),
-    os.getenv("CORS_ALLOWED_ORIGINS2"),
-]
 
 # Разрешить передачу заголовков авторизации (JWT-токенов)
 CORS_ALLOW_CREDENTIALS = True
