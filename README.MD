@@ -32,7 +32,7 @@
    ```bash
    git clone <URL_ВАШЕГО_РЕПОЗИТОРИЯ>
    cd <ПАПКА_ПРОЕКТА>
-   cp .env.example .env
+   cp .env.sample .env
    ```
    *(Заполните `.env` своими значениями: `SECRET_KEY`, параметры `POSTGRES_*`, 
    `CELERY_BROKER_URL=redis://redis:6379/0`, `TELEGRAM_BOT_TOKEN`, `DOCKER_HUB_USERNAME`).*
